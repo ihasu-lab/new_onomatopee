@@ -1,25 +1,17 @@
-# AGENTS.md — Antigravity / Coding Agent Rules
+<!-- BEGIN:nextjs-agent-rules -->
 
-## 1. 目的
-`SPEC.md` に沿って、過剰設計を避けながら『新しいオノマトペ「ぐにっぺ」』を短い差分で作る。
+## This is NOT the Next.js you know
 
-## 2. 厳守ルール
-- **スコープ厳守**: 認証、DB、外部API課金、巨大リファクタは勝手に追加しない。
-- **差分最小化**: 依頼された機能・修正に関係のないファイルや文言を書き換えない。
-- **秘密情報・社内データの隔離**: `.env*` や認証情報はコミット・出力しない。本業由来のデータや命名は持ち込まない。
-- **Web Audio の安全性**: SSRで `window` / `AudioContext` を直接参照しない。クライアント側かつ操作イベント内で初期化する。
-- **型とアクセシビリティ**: `any` の乱用を避け、操作ボタンには明確なラベルとキーボード操作性を保つ。
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-## 3. 推奨ファイル構成
-- `src/app/page.tsx`: 1画面UIと状態管理
-- `src/lib/onomatopoeia.ts`: 生成・濁点/小文字サイクル・パス算出
-- `src/lib/sound.ts`: Web Audio API 合成音ロジック
-- `src/lib/exportCard.ts`: PNGカード書き出し
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-## 4. 作業フロー
-1. 変更前に影響ファイルと実装計画を短く示す。
-2. 実装は小さい単位で進める（ロジック分離 → UI接続 → 検証）。
-3. 完了時に `npm run lint` / `npm run build` の結果と、未確認項目（実機音再生やPNG描画崩れ等）を明記する。
+<!-- END:nextjs-agent-rules -->
 
-## 5. コミュニケーション
-- 説明は簡潔に、迷ったら「3日で終わる方」を優先する。
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
